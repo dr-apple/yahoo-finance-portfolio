@@ -514,7 +514,19 @@ class FinancePortfolioCard extends HTMLElement {
   async removeAsset(assetId, name) {
     if (!assetId) return;
     const label = name || assetId;
-    if (!confirm(`${label} entfernen?`)) return;
+    // confirm() wird in der Home-Assistant-App (WebView) blockiert und liefert still false:
+    // stattdessen Doppel-Tipp innerhalb von 4 Sekunden.
+    const now = Date.now();
+    if (!this._removePending || this._removePending.id !== assetId || now - this._removePending.t > 4000) {
+      this._removePending = { id: assetId, t: now };
+      this.dispatchEvent(new CustomEvent("hass-notification", {
+        detail: { message: `${label} entfernen? Zum Bestaetigen nochmal tippen.`, duration: 4000 },
+        bubbles: true,
+        composed: true,
+      }));
+      return;
+    }
+    this._removePending = null;
     await this._hass.callService("finance_portfolio", "remove_asset", {
       asset_id: assetId,
     });
