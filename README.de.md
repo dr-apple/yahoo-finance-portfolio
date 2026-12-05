@@ -8,7 +8,7 @@
 
 Home-Assistant-Integration für eine kleine Watchlist bzw. ein Depot auf Basis von Yahoo Finance.
 
-Version `0.3.5` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1` getestet.
+Version `0.3.6` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1` getestet.
 
 Sie legt Kurssensoren in Euro, Prozent-Sensoren für Tag/Woche/Monat, einen Master-Sensor fürs Depot und optional eine Lovelace-Karte mit Hinzufügen/Entfernen an.
 
